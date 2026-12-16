@@ -326,9 +326,9 @@ nav.links{gap:24px}
 .logo b i{border-radius:2px}
 @media (max-width:1020px){.top-phone span{display:none}}
 @media (max-width:860px){
-  .top{border-radius:22px}
+  .top{border-radius:999px}
   .top-in{padding:0 8px 0 20px}
-  nav.links{top:calc(100% + 10px);border:1px solid rgba(255,255,255,.1);border-radius:22px;background:#111113;padding:8px 20px 16px;box-shadow:0 20px 40px -18px rgba(0,0,0,.8)}
+  nav.links{top:calc(100% + 10px);border:1px solid rgba(255,255,255,.1);border-radius:28px;background:#111113;padding:8px 20px 16px;box-shadow:0 20px 40px -18px rgba(0,0,0,.8)}
   nav.links a:last-of-type{border-bottom:0}
   .nav-phone{display:flex;align-items:center;gap:10px;color:var(--y)!important}
   .nav-phone .ic{width:17px;height:17px}
@@ -338,5 +338,13 @@ nav.links{gap:24px}
   .feats{width:calc(100% - 36px)}
   .hero-in{padding-top:120px}
   .d-hero{padding-top:110px}
-  :root{--rad:16px}
+  :root{--rad:28px;--rad-s:18px}
+  .pval{border-radius:14px}
+  .days{border-radius:10px}
+  .feats{border-radius:28px;overflow:hidden}
+  .dir-b,.plist,.box,.c-box,.form{padding-left:24px;padding-right:24px}
+  .qa summary{padding-left:24px}
+  .qa p{padding-left:24px;padding-right:24px}
+  .about-img:after{display:none}
+  nav.links a{padding-left:4px}
 }
