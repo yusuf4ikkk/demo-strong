@@ -22,6 +22,20 @@ if (burger){
   document.addEventListener("keydown", function(e){ if (e.key==="Escape") setNav(false); });
 }
 
+var hdr = document.getElementById("hdr"), lastY = scrollY, ticking = false;
+function onScroll(){
+  var y = scrollY;
+  if (hdr){
+    hdr.classList.toggle("scrolled", y > 40);
+    var menuOpen = nav && nav.classList.contains("open");
+    if (y > lastY + 4 && y > 140 && !menuOpen) hdr.classList.add("hide");
+    else if (y < lastY - 4 || y <= 140) hdr.classList.remove("hide");
+  }
+  lastY = y; ticking = false;
+}
+addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+onScroll();
+
 document.querySelectorAll(".tab").forEach(function(t){
   t.addEventListener("click", function(){
     var f = t.getAttribute("data-f");
