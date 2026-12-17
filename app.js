@@ -14,6 +14,19 @@ document.querySelectorAll("table.hours tr").forEach(function(r,i){ r.classList.t
 var note = document.querySelector("[data-today-note]");
 if (note) note.innerHTML = key ? "Сегодня <b>" + (key==="mwf" ? "Пн, Ср, Пт" : "Вт, Чт, Сб") + "</b>: подсвечены сегодняшние тренировки." : "Сегодня <b>воскресенье</b>: групповых тренировок нет, тренажёрный зал открыт с 7:00 до 23:00.";
 
+
+function openState(){
+  var p;
+  try{ p = new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bishkek",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date()).split(":"); }
+  catch(e){ var n=new Date(); p=[n.getHours(),n.getMinutes()]; }
+  var m = (+p[0])*60 + (+p[1]), open = m >= 7*60 && m < 23*60;
+  document.querySelectorAll("[data-open]").forEach(function(el){
+    el.textContent = open ? "Открыто до 23:00" : "Закрыто · откроется в 7:00";
+    el.classList.toggle("closed", !open);
+  });
+}
+openState(); setInterval(openState, 60000);
+
 var burger = document.getElementById("burger"), nav = document.getElementById("nav");
 function setNav(o){ nav.classList.toggle("open",o); burger.setAttribute("aria-expanded",String(o)); }
 if (burger){

@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://yusuf4ikkk.github.io/demo-strong/sitemap.xml
